@@ -94,6 +94,9 @@ serde-xml-rs = "0.8.1"
 # Embed mermaid diagrams in RustDoc.
 simple-mermaid = "0.2.0"
 
+# String similarity calculations to find signals with similar names.
+strsim = "0.11.1"
+
 # Reading and writing .zip archives.
 # Some formats such as TIA's .ttrecx trace files are actually just renamed .zip files.
 zip = "4.3.0"

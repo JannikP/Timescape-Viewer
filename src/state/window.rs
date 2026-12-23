@@ -5,6 +5,8 @@ use crate::animation::Spring;
 use crate::core::Span;
 use crate::state::{LiveMode, Run, Timestamp};
 
+pub type WindowId = usize;
+
 #[derive(Debug, Clone)]
 pub struct Window {
     span: Spring<Span>,

@@ -18,7 +18,7 @@
 //! ```
 
 use iced::widget::canvas::{self, Action, Frame, Geometry, Path};
-use iced::{mouse, Color, Event, Point, Rectangle, Renderer, Size};
+use iced::{Color, Event, Point, Rectangle, Renderer, Size, mouse};
 use std::cell::Cell;
 use std::f32::consts::PI;
 

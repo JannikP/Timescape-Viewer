@@ -1,5 +1,5 @@
-use iced::{Element, Padding};
 use iced::widget::{Canvas, button, canvas, column, container, radio, row, space, text};
+use iced::{Element, Padding};
 
 use crate::constants::layout::{BUTTON_GAP, PANEL_GAP};
 use crate::messages::Message;
@@ -18,7 +18,9 @@ where
             "Automatic",
             Authority::Automatic,
             Some(chooser.authority()),
-            |authority| Message::ColorChooserMessage(ColorChooserMessage::ChangeAuthority(authority)),
+            |authority| Message::ColorChooserMessage(ColorChooserMessage::ChangeAuthority(
+                authority
+            )),
         ),
         container(text!("Let the theme decide the color."))
             .padding(Padding::new(0.0).left(16.0))
@@ -27,7 +29,9 @@ where
             "User defined",
             Authority::UserDefined,
             Some(chooser.authority()),
-            |authority| Message::ColorChooserMessage(ColorChooserMessage::ChangeAuthority(authority)),
+            |authority| Message::ColorChooserMessage(ColorChooserMessage::ChangeAuthority(
+                authority
+            )),
         ),
         container(color_wheel(chooser))
             .padding(Padding::new(0.0).left(16.0))
@@ -41,24 +45,26 @@ where
                 .on_press(Message::AbortModal)
                 .class(ButtonClass::Secondary),
         ]
-            .spacing(BUTTON_GAP)
+        .spacing(BUTTON_GAP)
     ]
     .spacing(PANEL_GAP)
     .into()
 }
 
-fn color_wheel<'a, 'b>(chooser: &'a ColorChooser) -> Canvas<WheelProgram<Message>, Message, MakoTheme>
+fn color_wheel<'a, 'b>(
+    chooser: &'a ColorChooser,
+) -> Canvas<WheelProgram<Message>, Message, MakoTheme>
 where
     'a: 'b,
 {
-    canvas(
-        WheelProgram::new(
-            chooser.hue(),
-            chooser.saturation(),
-            chooser.value(),
-            |hue, saturation| Message::ColorChooserMessage(ColorChooserMessage::ChangeColor { hue, saturation }),
-        )
-    )
-        .width(200)
-        .height(200)
+    canvas(WheelProgram::new(
+        chooser.hue(),
+        chooser.saturation(),
+        chooser.value(),
+        |hue, saturation| {
+            Message::ColorChooserMessage(ColorChooserMessage::ChangeColor { hue, saturation })
+        },
+    ))
+    .width(200)
+    .height(200)
 }

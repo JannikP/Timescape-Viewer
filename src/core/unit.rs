@@ -20,7 +20,6 @@ pub enum Unit {
     //-------------------------------------------------------------------------
     // [SI Base Units](https://en.wikipedia.org/wiki/International_System_of_Units)
     //-------------------------------------------------------------------------
-
     /// The second (symbol: s) is the unit of time in the International System
     /// of Units (SI).
     Second,
@@ -51,7 +50,6 @@ pub enum Unit {
     /// the luminous power per unit solid angle emitted in a particular
     /// direction.
     Candela,
-
 }
 
 impl Unit {
@@ -109,7 +107,7 @@ impl From<&str> for Unit {
             "K" => Unit::Kelvin,
             "mol" => Unit::Mole,
             "cd" => Unit::Candela,
-            _ => Unit::Custom(value.to_string())
+            _ => Unit::Custom(value.to_string()),
         }
     }
 }

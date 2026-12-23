@@ -57,7 +57,9 @@ impl ColorChooser {
     pub fn choice(&self) -> LineColor {
         match self.authority {
             Authority::Automatic => LineColor::Automatic,
-            Authority::UserDefined => LineColor::UserDefined(hsv_to_color(self.hue, self.saturation, self.value)),
+            Authority::UserDefined => {
+                LineColor::UserDefined(hsv_to_color(self.hue, self.saturation, self.value))
+            }
         }
     }
 
